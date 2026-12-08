@@ -1,4 +1,4 @@
-# 🩺 Clarity Care
+# Clarity Care
 
 **Healthcare Discharge Note → Patient Instruction Sheet Converter**
 
@@ -37,10 +37,10 @@ Open **http://localhost:8000** in your browser.
 ## Tech Stack
 | Layer | Technology |
 |-------|-----------|
-| Backend | Python 3.11, FastAPI |
+| Backend | Python 3.10+, FastAPI |
 | Frontend | HTML / CSS / JS (no build step) |
-| AI | Google Gemini API (structured JSON output, temperature 0.0) |
-| Database | Supabase PostgreSQL (with SQLite fallback) |
+| AI | Google Gemini API (two-pass structured JSON output, temperature 0.0, retry logic) |
+| Database | SQLite (`db/clarity_care.db`; `SUPABASE_DB_URL` config slot reserved) |
 | PDF Export | ReportLab |
 
 ## API Endpoints
@@ -48,9 +48,15 @@ Open **http://localhost:8000** in your browser.
 |--------|------|-------------|
 | `POST` | `/api/records` | Submit raw note → AI pipeline → save |
 | `GET` | `/api/records/{id}` | Fetch record + instructions + audit |
-| `PATCH` | `/api/audit/{item_id}` | Nurse verifies an audit item |
-| `POST` | `/api/records/{id}/verify` | Mark record as verified |
-| `GET` | `/api/records/{id}/export` | Download PDF |
+| `GET` | `/api/records/{id}/audit` | Fetch audit checklist items for a record |
+| `PATCH` | `/api/audit/{item_id}` | Nurse verifies/unverifies an audit item |
+| `POST` | `/api/records/{id}/verify` | Mark record as verified (requires hold/stop items checked) |
+| `GET` | `/api/records/{id}/export` | Download PDF (requires verified status) |
+
+## Docker
+```bash
+docker compose up --build
+```
 
 ## Status Flow
 ```
