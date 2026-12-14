@@ -6,7 +6,7 @@ from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field
 
 
-# ── Medication item ──────────────────────────────────────────
+# ── Medication item ─────────────────────────────────────────
 
 class MedicationItem(BaseModel):
     name: str = Field(..., description="Medication name")
